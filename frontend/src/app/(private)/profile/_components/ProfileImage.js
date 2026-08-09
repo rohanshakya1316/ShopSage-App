@@ -86,7 +86,7 @@ const ProfileImage = () => {
             />
           </div>
 
-          <h2 className="text-2xl font-bold mt-5 text-heading">{user.name}</h2>
+          <h2 className="text-2xl font-bold mt-5 text-heading">{user?.name}</h2>
 
           <p className="text-body mt-1">
             {user?.roles[0]?.charAt(0).toUpperCase() +

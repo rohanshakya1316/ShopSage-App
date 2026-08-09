@@ -1,6 +1,7 @@
 import { createOrder } from "@/api/orders";
 import Spinner from "@/components/Spinner";
-import { ORDER_ROUTE } from "@/constants/routes";
+import { LOGIN_ROUTE, ORDER_ROUTE } from "@/constants/routes";
+import useAuthStore from "@/stores/authStore";
 import useCartStore from "@/stores/cartStore";
 import { Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -11,9 +12,17 @@ const CheckoutButton = ({ products, totalPrice }) => {
   const [loading, setLoading] = useState(false);
   const { clearCart } = useCartStore.getState();
 
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
   const router = useRouter();
 
   const checkoutOrder = () => {
+    if (!isAuthenticated) {
+      router.replace(LOGIN_ROUTE);
+      clearCart();
+      toast.info("Please Login to checkout products.");
+      return;
+    }
     setLoading(true);
 
     createOrder({

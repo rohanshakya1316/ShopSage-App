@@ -36,9 +36,12 @@ const HeroSection = () => {
                 Shop Now
               </Link>
 
-              <button className="border border-slate-500 text-white px-8 py-4 rounded-xl hover:bg-white hover:text-slate-900 transition">
-                Explore Categories
-              </button>
+              <Link
+                href={PRODUCT_ROUTE}
+                className="border border-slate-500 text-white px-8 py-4 rounded-xl hover:bg-white hover:text-slate-900 transition"
+              >
+                Explore More
+              </Link>
             </div>
 
             {/* STATS */}
@@ -87,9 +90,9 @@ const HeroSection = () => {
                     Rs. 2499
                   </span>
 
-                  <button className="flex gap-2 bg-primary text-white px-5 py-3 rounded-lg hover:bg-primary-hover">
-                    Add to Cart <ShoppingCart />
-                  </button>
+                  <div className="flex gap-2 bg-primary text-white px-5 py-3 rounded-lg hover:bg-primary-hover">
+                    MEGA OFFER
+                  </div>
                 </div>
               </div>
             </div>

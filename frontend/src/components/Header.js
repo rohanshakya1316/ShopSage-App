@@ -78,7 +78,7 @@ const Header = () => {
                   </span>
                 </button>{" "}
               </Link>
-              
+
               {isAuthenticated ? (
                 <>
                   <Account />
@@ -122,12 +122,17 @@ const Header = () => {
             {isAuthenticated ? (
               <>
                 <div className="flex items-center gap-4 pt-2 justify-end">
-                  <button className="relative hover:text-indigo-400 text-xl">
-                    🛒
-                    <span className="absolute -top-2 -right-3 bg-red-500 text-xs px-1.5 rounded-full">
-                      3
-                    </span>
-                  </button>
+                  <Link href={CART_ROUTE}>
+                    <button
+                      type="button"
+                      className="relative hover:text-indigo-400"
+                    >
+                      <ShoppingCart size={25} />
+                      <span className="absolute -top-2 -right-3 bg-red-500 text-xs px-1.5 rounded-full">
+                        {products.length}
+                      </span>
+                    </button>{" "}
+                  </Link>
                   <button
                     onClick={handleLogout}
                     className="bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition"

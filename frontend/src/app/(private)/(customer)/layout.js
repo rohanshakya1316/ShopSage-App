@@ -20,7 +20,7 @@ const CustomerLayout = ({ children }) => {
     if (!user.roles.includes(ROLE_CUSTOMER)) {
       return router.push(HOME_ROUTE);
     }
-  });
+  }, [isAuthenticated, user, router]);
 
   if (!isAuthenticated) return;
 

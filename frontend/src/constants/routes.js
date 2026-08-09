@@ -51,6 +51,7 @@ export const adminMenu = [
     label: "Dashboard",
     route: DASHBOARD_MANAGEMENT_ROUTE,
     Icon: <LayoutDashboard />,
+    allowedRole: ROLE_ADMIN,
   },
   {
     label: "User Management",
@@ -72,10 +73,6 @@ export const adminMenu = [
     label: "Analytics",
     route: "#",
     Icon: <BarChart3 />,
-  },
-  {
-    label: "Settings",
-    route: "#",
-    Icon: <Settings />,
+    allowedRole: ROLE_ADMIN,
   },
 ];

@@ -12,10 +12,15 @@ import {
   DASHBOARD_MANAGEMENT_ROUTE,
   LOGIN_ROUTE,
   ORDER_ROUTE,
+  PRODUCT_MANAGEMENT_ROUTE,
   PROFILE_ROUTE,
 } from "@/constants/routes";
 
-import { ROLE_ADMIN, ROLE_MERCHANT } from "@/constants/userRoles";
+import {
+  ROLE_ADMIN,
+  ROLE_CUSTOMER,
+  ROLE_MERCHANT,
+} from "@/constants/userRoles";
 
 import {
   ChevronDown,
@@ -58,7 +63,7 @@ const Account = () => {
 
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 rounded-xl border border-gray-200 bg-accent px-2 py-1 shadow-sm transition-all hover:border-primary hover:shadow-md "
+        className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 px-2 py-1 shadow-sm transition-all hover:border-primary hover:shadow-md "
       >
         <Image
           src={user?.profileImageUrl ?? placeholder}
@@ -119,24 +124,34 @@ const Account = () => {
             <span>My Profile</span>
           </Link>
 
-          <Link
-            href={ORDER_ROUTE}
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-body transition hover:bg-indigo-50 hover:text-primary "
-          >
-            <Package size={20} />
-            <span>My Orders</span>
-          </Link>
+          {user?.roles?.includes(ROLE_CUSTOMER) && (
+            <Link
+              href={ORDER_ROUTE}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-body transition hover:bg-indigo-50 hover:text-primary "
+            >
+              <Package size={20} />
+              <span>My Orders</span>
+            </Link>
+          )}
 
           {(user?.roles?.includes(ROLE_ADMIN) ||
             user?.roles?.includes(ROLE_MERCHANT)) && (
             <Link
-              href={DASHBOARD_MANAGEMENT_ROUTE}
+              href={
+                user?.roles.includes(ROLE_ADMIN)
+                  ? DASHBOARD_MANAGEMENT_ROUTE
+                  : PRODUCT_MANAGEMENT_ROUTE
+              }
               onClick={() => setOpen(false)}
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-body transition hover:bg-indigo-50 hover:text-primary "
             >
               <LayoutDashboard size={20} />
-              <span>Dashboard</span>
+              <span>
+                {user?.roles.includes(ROLE_ADMIN)
+                  ? "Dashboard"
+                  : "Your Products"}
+              </span>
             </Link>
           )}
 

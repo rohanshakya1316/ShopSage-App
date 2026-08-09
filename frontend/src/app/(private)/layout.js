@@ -15,7 +15,7 @@ const PrivateLayout = ({ children }) => {
       // redirect to login page
       router.push(LOGIN_ROUTE);
     }
-  });
+  }, []);
 
   if (!isAuthenticated) return;
 

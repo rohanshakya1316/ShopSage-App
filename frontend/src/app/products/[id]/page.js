@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import placeholder from "@/assets/images/placeholder.png";
 import ImageShowcase from "./_components/ImageShowcase";
 import RelatedProducts from "./_components/RelatedProducts";
 import AddToCart from "../_components/AddToCart";
@@ -19,9 +20,7 @@ export const generateMetadata = async ({ params }) => {
 const ProductDetailPage = async ({ params }) => {
   const { id } = await params;
   const product = await getProductById(id);
-  const images = product.imageUrls?.length
-    ? product.imageUrls
-    : ["/placeholder.png"];
+  const images = product.imageUrls?.length ? product.imageUrls : [placeholder];
   const lowStock = product.stock !== undefined && product.stock < 10;
   const shortDescription =
     product.shortDescription || getShortDescription(product.description);
@@ -82,9 +81,9 @@ const ProductDetailPage = async ({ params }) => {
 
             <div className="flex gap-3 mt-6">
               <AddToCart product={product} />
-              <button className="flex-1 border border-slate-300 text-heading text-sm font-medium py-3 rounded-full hover:bg-card hover:border-slate-400 transition-colors">
+              {/* <button className="flex-1 border border-slate-300 text-heading text-sm font-medium py-3 rounded-full hover:bg-card hover:border-slate-400 transition-colors">
                 Buy Now
-              </button>
+              </button> */}
             </div>
           </div>
         </div>

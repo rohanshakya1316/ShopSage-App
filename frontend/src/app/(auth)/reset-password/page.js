@@ -26,13 +26,17 @@ const ResetPasswordPage = () => {
   const userId = searchParams.get("userId");
 
   const submitForm = () => {
+    console.log("TOKEN FROM URL:", token);
+    console.log("USER ID FROM URL:", userId);
+    console.log("PASSWORD:", password);
+
     resetPassword({ token, userId, password })
       .then(() => {
         toast.success("Password reset successfully!");
 
         reset();
       })
-      .catch((error) => console.log(error));
+      .catch((error) => console.log(error.response?.data));
   };
 
   return (
@@ -94,9 +98,8 @@ const ResetPasswordPage = () => {
                   placeholder="Enter Confirm Password"
                   {...register("confirmPassword", {
                     required: "Password is required",
-                    validate: (value) => {
-                      value === password || "Password does not match.";
-                    },
+                    validate: (value) =>
+                      value === password || "Password does not match.",
                   })}
                 />
                 <p className="text-xs m-2 text-red-600">
@@ -113,7 +116,7 @@ const ResetPasswordPage = () => {
               </p>
 
               <ul className="space-y-1 text-sm text-body">
-                <li>• Minimum 8 characters</li>
+                <li>• Minimum 6 characters</li>
                 <li>• At least one uppercase letter</li>
                 <li>• At least one lowercase letter</li>
                 <li>• One number</li>
@@ -121,7 +124,10 @@ const ResetPasswordPage = () => {
               </ul>
             </div>
 
-            <button className="w-full py-3 rounded-xl bg-primary hover:bg-primary-hover text-white cursor-pointer font-semibold transition">
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl bg-primary hover:bg-primary-hover text-white cursor-pointer font-semibold transition"
+            >
               Reset Password
             </button>
 

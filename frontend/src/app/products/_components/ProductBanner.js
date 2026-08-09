@@ -43,12 +43,7 @@ const ProductBanner = () => {
               />
             </Link>
 
-            <Link
-              href={`${CATEGORY_ROUTE}`}
-              className="rounded-xl border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10"
-            >
-              Explore Categories
-            </Link>
+           
           </div>
 
           {/* Statistics */}

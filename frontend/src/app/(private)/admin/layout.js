@@ -24,7 +24,7 @@ const MerchantLayout = ({ children }) => {
     ) {
       return router.push(HOME_ROUTE);
     }
-  });
+  }, []);
 
   if (!isAuthenticated) return;
 
