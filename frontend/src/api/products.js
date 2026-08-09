@@ -10,7 +10,7 @@ export const getProducts = async (searchParams) => {
   });
 
   const response = await axios.get(
-    `${config.apiUrl}/api/products?limit=100&${query}`,
+    `${config.apiUrl}/api/products?${query}`,
   );
 
   return response.data;
